@@ -1,7 +1,7 @@
 """Model loading, input construction and Yes/No scoring.
 
 Qwen models are scored with z = logit(Yes) - logit(No) at the first answer position.
-Gemma 3n and Phi-4-MM use the log-sum-exp over single-token " Yes"/"Yes" and " No"/"No".
+Gemma 3n and Phi-4-multimodal use the log-sum-exp over single-token " Yes"/"Yes" and " No"/"No".
 """
 import numpy as np
 import soundfile as sf
@@ -82,7 +82,7 @@ def dual_score(model, batch, tokens, check=False):
                 bf16_p=float(bf16.sigmoid()[0]), fp32_p=float(fp32.sigmoid()[0]))
 
 
-# ---------------------------------------------------------------- Gemma 3n / Phi-4-MM
+# ---------------------------------------------------------------- Gemma 3n / Phi-4-multimodal
 
 def load_external(name, path, revision=None):
     import transformers as tr

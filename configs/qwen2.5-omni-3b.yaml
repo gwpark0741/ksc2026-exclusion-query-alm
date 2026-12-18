@@ -1,4 +1,4 @@
-# Qwen2.5-Omni 3B (Thinker only). LoRA on every text-decoder linear layer.
+# Qwen2.5-Omni-3B (Thinker only). LoRA on every text-decoder linear layer.
 model: Qwen/Qwen2.5-Omni-3B
 revision: f75b40e3da2003cdd6e1829b1f420ca70797c34e
 family: qwen2.5-omni

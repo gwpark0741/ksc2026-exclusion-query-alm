@@ -1,4 +1,4 @@
-"""Attention knockout on Qwen2.5-Omni 7B (Sec. 3.4, 5.4).
+"""Attention knockout on Qwen2.5-Omni-7B (Sec. 3.4, 5.4).
 
 In the selected text layers, attention from every later position to the condition-name tokens
 (both occurrences of t in Q-ex) is blocked with -inf in the 4-D attention mask. `none` passes the

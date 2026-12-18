@@ -1,4 +1,4 @@
-"""LoRA fine-tuning of Qwen2.5-Omni 3B/7B and Qwen3-Omni 30B-A3B on exclusion-question rows.
+"""LoRA fine-tuning of Qwen2.5-Omni-3B/7B and Qwen3-Omni-30B-A3B on exclusion-question rows.
 
 Loss: BCE on sigmoid(z), z = logit(Yes) - logit(No) at the first answer position;
 label 1 (Yes) for rows with label 'contam', 0 (No) for 'clean'.

@@ -1,4 +1,4 @@
-"""Condition contribution in the attention output of Qwen2.5-Omni 7B (Sec. 3.4, 5.4; Fig. 2b/c).
+"""Condition contribution in the attention output of Qwen2.5-Omni-7B (Sec. 3.4, 5.4; Fig. 2b/c).
 
 For the last input position (where the answer is produced) and every text layer, the attention
 weights are recomputed in fp32 from the captured Q/K/V (original RoPE, mask and scaling). Keys are

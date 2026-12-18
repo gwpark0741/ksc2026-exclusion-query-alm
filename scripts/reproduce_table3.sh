@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Table 3: zero-shot / CF / proposed for Qwen2.5-Omni 3B, 7B and Qwen3-Omni 30B-A3B.
+# Table 3: zero-shot / CF / proposed for Qwen2.5-Omni-3B, Qwen2.5-Omni-7B and Qwen3-Omni-30B-A3B.
 # Requires build_data.sh. Rows: real tracks (target-absent, mixed, clean), synthetic mixture,
 # synthetic silence, pair accuracy, MMAU test-mini. Also gives Fig. 3b and Sec. 5.4/5.6 AUROCs.
 source "$(dirname "$0")/common.sh"
