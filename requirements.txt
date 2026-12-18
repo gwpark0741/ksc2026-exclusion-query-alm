@@ -1,0 +1,15 @@
+# Python 3.12.3, CUDA 12.8. Qwen2.5-Omni / Qwen3-Omni environment.
+# Gemma 3n and Phi-4-multimodal were run in a separate environment with transformers==4.57.6.
+torch==2.10.0
+transformers==5.19.0
+peft==0.21.2
+accelerate==1.15.0
+numpy==2.5.4
+scipy==1.18.1
+scikit-learn==1.9.1
+soundfile==0.14.0
+PyYAML==6.0.3
+threadpoolctl==3.7.0
+safetensors==0.8.0
+tokenizers==0.23.3
+pyarrow==26.0.0

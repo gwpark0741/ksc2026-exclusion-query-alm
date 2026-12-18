@@ -1,0 +1,17 @@
+# Qwen2.5-Omni 7B (Thinker only). LoRA on every text-decoder linear layer.
+model: Qwen/Qwen2.5-Omni-7B
+family: qwen2.5-omni
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  targets: all-linear   # self_attn q/k/v/o + mlp gate/up/down
+train:
+  steps: 150
+  batch: 32
+  micro_batch: 1
+  world_size: 4         # 4 GPUs (DDP), gradient accumulation 8
+  lr: 1.0e-4
+  weight_decay: 0.0
+  warmup_fraction: 0.03 # linear warmup, then cosine decay to 0
+  grad_clip: 1.0

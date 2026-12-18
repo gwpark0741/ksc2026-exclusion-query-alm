@@ -1,0 +1,16 @@
+# Gemma 3n E4B, eager attention, transformers 4.57.6.
+model: google/gemma-3n-E4B-it
+revision: c1221e9c62e34a43ab7ffacd1be0ea71f126ef10
+family: gemma
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.0          # model kept in eval mode during training
+  targets: all-linear   # language_model self_attn q/k/v/o + mlp gate/up/down
+train:
+  steps: 150
+  batch: 32             # 32 sequential single-example backward passes per step
+  lr: 1.0e-4
+  weight_decay: 0.0
+  warmup_fraction: 0.03
+  grad_clip: 1.0

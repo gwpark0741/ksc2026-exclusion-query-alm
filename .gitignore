@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Secrets
+.env
+.env.*
+
+# Data, audio and outputs
+data/*
+!data/README.md
+!data/download_public.sh
+!data/eval/
+*.wav
+*.flac
+*.mp4
+work/
+outputs/
+logs/
+runs/
+wandb/
+
+# Checkpoints
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.npz

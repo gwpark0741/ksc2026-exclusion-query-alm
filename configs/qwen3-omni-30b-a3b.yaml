@@ -1,0 +1,17 @@
+# Qwen3-Omni 30B-A3B Instruct (Thinker only). LoRA on attention projections only.
+model: Qwen/Qwen3-Omni-30B-A3B-Instruct
+family: qwen3-omni
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  targets: attention    # self_attn q/k/v/o of all 48 layers; experts and routers frozen
+train:
+  steps: 150
+  batch: 32
+  micro_batch: 1
+  world_size: 1         # one A100 GPU, gradient accumulation 32
+  lr: 1.0e-4
+  weight_decay: 0.0
+  warmup_fraction: 0.03
+  grad_clip: 1.0
