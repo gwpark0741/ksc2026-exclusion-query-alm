@@ -51,7 +51,7 @@ def main():
     torch.set_num_threads(1)
     torch.set_num_interop_threads(1)
     extra = dict(device_map='balanced', max_memory={i: '22GiB' for i in range(torch.cuda.device_count())}) if args.balanced else {}
-    processor, model, tokens = load_qwen(cfg['model'], cfg['family'], **extra)
+    processor, model, tokens = load_qwen(cfg['model'], cfg['family'], cfg.get('revision'), **extra)
     if args.adapter:
         from peft import PeftModel
         model = PeftModel.from_pretrained(model, args.adapter).requires_grad_(False).eval()

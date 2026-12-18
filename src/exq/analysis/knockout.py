@@ -191,7 +191,7 @@ def main():
         j['length'] = expected_length(j)
     torch.set_num_threads(1)
     torch.set_num_interop_threads(1)
-    processor, model, tokens = load_qwen(cfg['model'], cfg['family'])
+    processor, model, tokens = load_qwen(cfg['model'], cfg['family'], cfg.get('revision'))
     if args.adapter:
         from peft import PeftModel
         model = PeftModel.from_pretrained(model, args.adapter).requires_grad_(False).eval()

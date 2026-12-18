@@ -69,7 +69,7 @@ def run(data, config, adapter, out):
     from scipy.signal import resample_poly
     from .models import load_qwen
     cfg = yaml.safe_load(config.read_text())
-    processor, model, _ = load_qwen(cfg['model'], cfg['family'])
+    processor, model, _ = load_qwen(cfg['model'], cfg['family'], cfg.get('revision'))
     if adapter:
         from peft import PeftModel
         model = PeftModel.from_pretrained(model, adapter).requires_grad_(False).eval()

@@ -3,7 +3,10 @@
 No audio is stored in this repository. This page lists what was used, what is released, and the
 file formats the code expects.
 
-## Released files (`data/eval/`)
+## Real-track annotation (`data/eval/`, available on request)
+
+The human annotation of the real test tracks and the question items built on it are not included
+in this repository; they are available from the authors on request. The scripts expect them at:
 
 | File | Rows | Content |
 |---|---|---|
@@ -27,6 +30,9 @@ the swapped name `t'` for variants 1-3), `prompt` (`Q-ex`, `Q-neutral`, `Q-cance
 `Q-count`; templates in `src/exq/common.py`), `text` (full question), `label` (1 = Yes is correct),
 `silent` (target track is silent). The swapped names are the three of twelve fixed names with the
 lowest CLAP text similarity to `t` (`python -m exq.build_eval_items --tracks ...` rebuilds the file).
+
+Item `part` codes: `P1` = counterfactual pair items (Table 2 and the pair accuracy of Table 3),
+`P3` = alarm/scream check (Fig. 3a).
 
 ## Real evaluation audio (not redistributed)
 
@@ -60,7 +66,7 @@ login). To use the code with your own pool, provide a JSON or JSONL manifest wit
 | `example_id` | clip ID |
 | `base_id` | ID of the base clip; every base has exactly two rows, one `clean` and one `contam` |
 | `split` | `train` or `val` |
-| `kind` | `single` (base clip alone, asked with its own name), `text_swap` (same audio, asked with another class name), `same_type` / `other_type` (base plus a donor of the same / a different class) |
+| `kind` | `single` (base clip alone, asked with its own name), `text_swap` (same audio, asked with another class name), `same_type` / `other_type` (base plus a donor of the same / a different class), `other_speaker` (base voice plus a different speaker; present in the paper pool, not selected by the builders) |
 | `label` | `clean` (answer No) or `contam` (answer Yes) |
 | `target_text` | name `t` used in the question |
 | `base_category` | `sfx`, `animal`, `voice` or `music` |
@@ -72,6 +78,10 @@ evaluation set (100 clips x 2 names). `python -m exq.build_mix_stimuli` writes t
 mixture stimuli of Table 3, and `python -m exq.build_eval_items --pool ... --alarm-names FILE`
 writes the alarm/scream check of Fig. 3(a) (a text file with the 12 alarm/scream class names of
 your pool).
+
+The synthetic validation items and mixture stimuli match the paper only with the original pool
+order and CLAP batch composition (the original run embedded additional names in the same CLAP
+batches, which can change near-tie choices of `t'`). The real-track items are exact.
 
 ## MMAU test-mini
 

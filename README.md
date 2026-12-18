@@ -1,8 +1,6 @@
 # Analyzing Text-Condition Use in Exclusion Questions of Audio Language Models and Improving It via Counterfactual Training
 
-오디오 언어모델의 제외형 질문 조건 반영 분석과 반사실적 데이터 학습을 통한 개선
-
-![Paper](https://img.shields.io/badge/Paper-KSC%202026-blue)
+[![Paper](https://img.shields.io/badge/Paper-KSC%202026-blue)](#citation)
 [![Homepage](https://img.shields.io/badge/Homepage-gwpark0741.github.io-green)](https://gwpark0741.github.io)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -19,8 +17,8 @@ An exclusion question asks an audio language model whether any sound *other than
 with a swapped name `t'` (answer Yes), and count a pair as correct only when both answers are
 right (pair accuracy, PA). Five models reach only 5.2-56.2% PA, although the hidden states of the
 Qwen models separate target-absent from clean tracks (probe AUROC 0.90-0.92). LoRA fine-tuning on
-counterfactual pairs, plus silence and mixture examples, raises PA to 83.5-84.5% with no
-significant drop in MMAU accuracy.
+counterfactual pairs, plus silence and mixture examples, raises PA to 75.4-84.5% (83.5-84.5% for
+the Qwen models) with no significant drop in MMAU accuracy.
 
 ## Installation
 
@@ -32,15 +30,23 @@ pip install -r requirements.txt
 export PYTHONPATH=$PWD/src
 ```
 
-Python 3.12.3, PyTorch 2.10.0 with CUDA 12.8. Gemma 3n and Phi-4-multimodal were run in a
-separate environment with `transformers==4.57.6`. Training used 4 RTX A5000 GPUs (Qwen2.5-Omni
-3B/7B) or one A100 GPU (Qwen3-Omni 30B-A3B, Gemma 3n).
+Python 3.12.3, PyTorch 2.10.0 with CUDA 12.8. Gemma 3n and Phi-4-multimodal each need their own
+environment, built on the same base with a different `transformers` version:
+
+```bash
+pip install -r requirements.txt && pip install transformers==4.57.6 timm             # Gemma 3n
+pip install -r requirements.txt && pip install transformers==4.48.2 torchvision backoff  # Phi-4-multimodal
+```
+
+Run `scripts/reproduce_gemma.sh` and `MODELS=gemma-3n-e4b` / `MODELS=phi-4-multimodal bash
+scripts/reproduce_table2.sh` in these environments. Training used 4 RTX A5000 GPUs (Qwen2.5-Omni
+3B/7B) or one 80 GB GPU, NVIDIA A100 (Qwen3-Omni 30B-A3B, Gemma 3n).
 
 ## Data
 
-See [data/README.md](data/README.md). The repository ships the real test-track annotation and the
-counterfactual question items (`data/eval/`). The separated evaluation audio is not
-redistributed, and part of the synthetic training pool came from an internal sound-effects
+See [data/README.md](data/README.md). The real test-track annotation and the counterfactual
+question items built on it are available from the authors on request (expected in `data/eval/`).
+The separated evaluation audio is not redistributed, and part of the synthetic training pool came from an internal sound-effects
 library that cannot be released; the pool format and the public sources are documented so the
 pipeline can be run on another pool.
 
@@ -62,8 +68,10 @@ python -m exq.build_eval_items --pool pool.jsonl --alarm-names alarm_names.txt -
 ```bash
 torchrun --nproc_per_node 4 -m exq.train --config configs/qwen2.5-omni-7b.yaml \
   --rows work/rows/proposed_s0.json --seed 0 --out work/adapters/qwen2.5-omni-7b/proposed-s0
-torchrun --nproc_per_node 1 -m exq.train --config configs/qwen3-omni-30b-a3b.yaml --rows work/rows/proposed_s0.json --seed 0 --out ...
-python -m exq.train_gemma --config configs/gemma-3n-e4b.yaml --rows work/rows/proposed_s0.json --seed 0 --out ...
+torchrun --nproc_per_node 1 -m exq.train --config configs/qwen3-omni-30b-a3b.yaml --rows work/rows/proposed_s0.json --seed 0 \
+  --out work/adapters/qwen3-omni-30b-a3b/proposed-s0
+python -m exq.train_gemma --config configs/gemma-3n-e4b.yaml --rows work/rows/proposed_s0.json --seed 0 \
+  --out work/adapters/gemma-3n-e4b/proposed-s0
 ```
 
 **Evaluate**
@@ -122,7 +130,7 @@ the next two answer No.
 | MMAU | 69.5 | 71.6 | 71.1 | 72.2 | 72.9 | 73.1 | 78.5 | 78.4 | 77.7 |
 
 **Figure 3.** Zero-shot → Proposed. (a) Alarm/scream miss rate (%), 18 synthetic clips × 2
-conditions, n = 36 (`scripts/reproduce_figure3.sh`). (b) Target-absent detection AUROC on real
+conditions, n = 36 (`scripts/reproduce_figure3.sh`; Gemma 3n: `scripts/reproduce_gemma.sh`). (b) Target-absent detection AUROC on real
 separated tracks (`scripts/reproduce_table3.sh`).
 
 | Model | (a) Miss rate | (b) AUROC |
@@ -144,10 +152,9 @@ question and from 0.83 to 0.59 for the exclusion question; the condition contrib
 @inproceedings{park2026exclusion,
   title     = {Analyzing Text-Condition Use in Exclusion Questions of Audio Language Models and Improving It via Counterfactual Training},
   author    = {Park, Gwangwoong and Jeong, Doeun and Kim, Minjeong and Oh, Yoonseok and Cho, Youngwoo and Chang, Du-Seong},
-  booktitle = {Proceedings of the Korea Software Congress (KSC)},
+  booktitle = {Korea Software Congress (KSC) 2026},
   publisher = {Korean Institute of Information Scientists and Engineers (KIISE)},
   year      = {2026},
-  month     = nov,
   note      = {In Korean. Original title: 오디오 언어모델의 제외형 질문 조건 반영 분석과 반사실적 데이터 학습을 통한 개선}
 }
 ```

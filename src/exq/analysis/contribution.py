@@ -127,7 +127,7 @@ def main():
     for j in selected:
         j['path'] = audio_path(j, args.audio_dir)
         j['length'] = expected_length(j)
-    processor, model, tokens = load_qwen(cfg['model'], cfg['family'])
+    processor, model, tokens = load_qwen(cfg['model'], cfg['family'], cfg.get('revision'))
     if args.adapter:
         from peft import PeftModel
         model = PeftModel.from_pretrained(model, args.adapter).requires_grad_(False).eval()

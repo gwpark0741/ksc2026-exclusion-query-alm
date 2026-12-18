@@ -30,7 +30,7 @@ ALL_LINEAR = r'model\.layers\.\d+\.(self_attn\.(q|k|v|o)_proj|mlp\.(gate|up|down
 def lora_model(cfg, seed):
     from peft import LoraConfig, get_peft_model
     random.seed(seed); np.random.seed(seed); torch.manual_seed(seed); torch.cuda.manual_seed_all(seed)
-    processor, model, tokens = load_qwen(cfg['model'], cfg['family'])
+    processor, model, tokens = load_qwen(cfg['model'], cfg['family'], cfg.get('revision'))
     layers = model.config.text_config.num_hidden_layers
     lora = cfg['lora']
     if lora['targets'] == 'all-linear':

@@ -1,3 +1,4 @@
-# Phi-4-multimodal-instruct, zero-shot only (Table 2). Remote code, eager attention, transformers 4.57.6.
+# Phi-4-multimodal-instruct, zero-shot only (Table 2). Remote code, eager attention, transformers 4.48.2.
+# The Hub revision of the paper run was not recorded; the latest revision is loaded.
 model: microsoft/Phi-4-multimodal-instruct
 family: phi

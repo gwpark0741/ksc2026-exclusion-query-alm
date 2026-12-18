@@ -14,7 +14,6 @@ venv/
 data/*
 !data/README.md
 !data/download_public.sh
-!data/eval/
 *.wav
 *.flac
 *.mp4

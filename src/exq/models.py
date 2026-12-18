@@ -23,21 +23,21 @@ def yes_no_tokens(tokenizer):
     return [t[0] for t in tokens]
 
 
-def load_qwen(path, family, device_map=None, max_memory=None):
+def load_qwen(path, family, revision=None, device_map=None, max_memory=None):
     """Thinker only (no talker), bf16, frozen. family: qwen2.5-omni | qwen3-omni."""
     import transformers as tr
     if family == 'qwen2.5-omni':
-        processor = tr.Qwen2_5OmniProcessor.from_pretrained(path)
+        processor = tr.Qwen2_5OmniProcessor.from_pretrained(path, revision=revision)
         cls = tr.Qwen2_5OmniThinkerForConditionalGeneration
     else:
-        processor = tr.Qwen3OmniMoeProcessor.from_pretrained(path)
+        processor = tr.Qwen3OmniMoeProcessor.from_pretrained(path, revision=revision)
         cls = tr.Qwen3OmniMoeThinkerForConditionalGeneration
         device_map = device_map or {'': 0}
     processor.tokenizer.padding_side = 'left'
     extra = {} if device_map is None else dict(device_map=device_map)
     if max_memory:
         extra['max_memory'] = max_memory
-    model, info = cls.from_pretrained(path, dtype=torch.bfloat16, output_loading_info=True, **extra)
+    model, info = cls.from_pretrained(path, revision=revision, dtype=torch.bfloat16, output_loading_info=True, **extra)
     assert not info['missing_keys'] and not info.get('mismatched_keys') and not info.get('error_msgs')
     assert all(k.startswith(('talker.', 'code2wav.', 'token2wav.')) for k in info['unexpected_keys'])
     assert not hasattr(model, 'talker')

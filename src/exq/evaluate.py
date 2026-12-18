@@ -49,13 +49,14 @@ def main():
         processor, model = load_external(cfg['family'], cfg['model'], cfg.get('revision'))
         yes, no = candidates(processor.tokenizer)
     else:
-        processor, model, tokens = load_qwen(cfg['model'], cfg['family'])
+        processor, model, tokens = load_qwen(cfg['model'], cfg['family'], cfg.get('revision'))
     if args.adapter:
         from peft import PeftModel
         model = PeftModel.from_pretrained(model, args.adapter).requires_grad_(False).eval()
     with args.out.open('w') as f, torch.inference_mode():
         if external:
-            # fp32 first: casting to bf16 first would round fp32 LoRA weights before the fp32 pass.
+            # fp32 first so fp32 LoRA weights are not rounded to bf16 before the fp32 pass. The zero-shot
+            # paper run scored bf16 first, then fp32; the bf16 round trip is lossless, so fp32 values match.
             for precision, dtype in (('fp32', torch.float32), ('bf16', torch.bfloat16)):
                 model.to(dtype=dtype)
                 for item in items:

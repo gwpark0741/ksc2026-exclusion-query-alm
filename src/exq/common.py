@@ -49,10 +49,9 @@ def digest_rows(value):
 
 
 def audio_path(item, audio_dir):
-    """Explicit `audio` field (absolute or relative to audio_dir), else <audio_dir>/<sample_id>.wav."""
+    """Explicit `audio` field (as written by the builders), else <audio_dir>/<sample_id>.wav."""
     if item.get('audio'):
-        path = Path(item['audio'])
-        return path if path.is_absolute() or audio_dir is None else Path(audio_dir) / path
+        return Path(item['audio'])
     return Path(audio_dir) / f"{item['sample_id']}.wav"
 
 

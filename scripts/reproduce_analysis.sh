@@ -3,6 +3,7 @@
 # Probes: all three models zero-shot; knockout and contribution: 7B zero-shot and the proposed
 # adapters of seeds 0 and 1 (from reproduce_table3.sh).
 source "$(dirname "$0")/common.sh"
+: "${AUDIO_DIR:?set AUDIO_DIR to the directory with <sample_id>.wav tracks}"
 A="$WORK/analysis"
 for m in $QWEN; do
   bal=$([[ $m == qwen3* ]] && echo --balanced || true)

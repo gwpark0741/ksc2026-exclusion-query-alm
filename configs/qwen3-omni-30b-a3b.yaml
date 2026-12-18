@@ -1,5 +1,6 @@
 # Qwen3-Omni 30B-A3B Instruct (Thinker only). LoRA on attention projections only.
 model: Qwen/Qwen3-Omni-30B-A3B-Instruct
+revision: 26291f793822fb6be9555850f06dfe95f2d7e695
 family: qwen3-omni
 lora:
   r: 16
@@ -10,7 +11,7 @@ train:
   steps: 150
   batch: 32
   micro_batch: 1
-  world_size: 1         # one A100 GPU, gradient accumulation 32
+  world_size: 1         # one 80 GB GPU (NVIDIA A100), gradient accumulation 32
   lr: 1.0e-4
   weight_decay: 0.0
   warmup_fraction: 0.03

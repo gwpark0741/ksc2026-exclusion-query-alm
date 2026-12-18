@@ -3,6 +3,7 @@
 # Requires build_data.sh. Rows: real tracks (target-absent, mixed, clean), synthetic mixture,
 # synthetic silence, pair accuracy, MMAU test-mini. Also gives Fig. 3b and Sec. 5.4/5.6 AUROCs.
 source "$(dirname "$0")/common.sh"
+: "${AUDIO_DIR:?set AUDIO_DIR to the directory with <sample_id>.wav tracks}"
 python -m exq.mmau prepare --data "$WORK/mmau"
 ITEMS="$EVAL/real_pair_items.jsonl $WORK/rows/silence_eval.jsonl $WORK/mix/mix_items.jsonl"
 score() {  # $1 model, $2 run name, $3 optional adapter
