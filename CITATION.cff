@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "Analyzing Text-Condition Use in Exclusion Questions of Audio Language Models and Improving It via Counterfactual Training"
+authors:
+  - family-names: Park
+    given-names: Gwangwoong
+  - family-names: Jeong
+    given-names: Doeun
+  - family-names: Kim
+    given-names: Minjeong
+  - family-names: Oh
+    given-names: Yoonseok
+  - family-names: Cho
+    given-names: Youngwoo
+  - family-names: Chang
+    given-names: Du-Seong
+license: MIT
+preferred-citation:
+  type: conference-paper
+  title: "Analyzing Text-Condition Use in Exclusion Questions of Audio Language Models and Improving It via Counterfactual Training"
+  authors:
+    - family-names: Park
+      given-names: Gwangwoong
+      affiliation: Sogang University
+    - family-names: Jeong
+      given-names: Doeun
+      affiliation: Sogang University
+    - family-names: Kim
+      given-names: Minjeong
+      affiliation: Sogang University
+    - family-names: Oh
+      given-names: Yoonseok
+      affiliation: Sogang University
+    - family-names: Cho
+      given-names: Youngwoo
+      affiliation: Sogang University
+    - family-names: Chang
+      given-names: Du-Seong
+      affiliation: Sogang University
+  collection-title: "Proceedings of the Korea Software Congress (KSC)"
+  publisher:
+    name: "Korean Institute of Information Scientists and Engineers (KIISE)"
+  year: 2026
+  month: 11
+  languages: ["kor"]
