@@ -1,0 +1,280 @@
+{
+ "note": "Numbers copied from the camera-ready paper (KSC 2026). Percent unless noted. CF = counterfactual examples only; proposed = counterfactual + silence + mixture examples. Trained values are means of seeds 0/1/2.",
+ "table2_zero_shot_pair_accuracy": {
+  "columns": [
+   "exclusion (Q-ex)",
+   "existence (Q-direct)"
+  ],
+  "Qwen2.5-Omni 3B": [
+   5.2,
+   62.1
+  ],
+  "Qwen2.5-Omni 7B": [
+   24.8,
+   71.2
+  ],
+  "Qwen3-Omni 30B-A3B": [
+   56.2,
+   84.5
+  ],
+  "Gemma 3n E4B": [
+   6.7,
+   42.7
+  ],
+  "Phi-4-MM": [
+   26.2,
+   39.5
+  ]
+ },
+ "table3_accuracy_by_audio_composition": {
+  "target_absent_real (s_t-bar, answer Yes)": {
+   "Qwen2.5-Omni 3B": {
+    "zero-shot": 12.4,
+    "CF": 82.0,
+    "proposed": 80.5
+   },
+   "Qwen2.5-Omni 7B": {
+    "zero-shot": 23.0,
+    "CF": 77.0,
+    "proposed": 80.2
+   },
+   "Qwen3-Omni 30B-A3B": {
+    "zero-shot": 85.8,
+    "CF": 81.7,
+    "proposed": 82.9
+   }
+  },
+  "mixture_synthetic (s_t + s_t-bar, answer Yes)": {
+   "Qwen2.5-Omni 3B": {
+    "zero-shot": 12.5,
+    "CF": 45.6,
+    "proposed": 89.7
+   },
+   "Qwen2.5-Omni 7B": {
+    "zero-shot": 50.0,
+    "CF": 63.6,
+    "proposed": 95.6
+   },
+   "Qwen3-Omni 30B-A3B": {
+    "zero-shot": 94.2,
+    "CF": 78.6,
+    "proposed": 96.7
+   }
+  },
+  "mixture_real (s_t + s_t-bar, answer Yes)": {
+   "Qwen2.5-Omni 3B": {
+    "zero-shot": 19.4,
+    "CF": 28.7,
+    "proposed": 44.2
+   },
+   "Qwen2.5-Omni 7B": {
+    "zero-shot": 24.0,
+    "CF": 30.7,
+    "proposed": 49.9
+   },
+   "Qwen3-Omni 30B-A3B": {
+    "zero-shot": 86.8,
+    "CF": 40.8,
+    "proposed": 57.6
+   }
+  },
+  "clean_real (s_t, answer No)": {
+   "Qwen2.5-Omni 3B": {
+    "zero-shot": 96.8,
+    "CF": 87.9,
+    "proposed": 85.0
+   },
+   "Qwen2.5-Omni 7B": {
+    "zero-shot": 96.4,
+    "CF": 88.2,
+    "proposed": 86.8
+   },
+   "Qwen3-Omni 30B-A3B": {
+    "zero-shot": 60.9,
+    "CF": 90.8,
+    "proposed": 85.6
+   }
+  },
+  "silence_synthetic (answer No)": {
+   "Qwen2.5-Omni 3B": {
+    "zero-shot": 100,
+    "CF": 57.5,
+    "proposed": 100
+   },
+   "Qwen2.5-Omni 7B": {
+    "zero-shot": 100,
+    "CF": 85.7,
+    "proposed": 100
+   },
+   "Qwen3-Omni 30B-A3B": {
+    "zero-shot": 100,
+    "CF": 94.7,
+    "proposed": 100
+   }
+  },
+  "pair_accuracy": {
+   "Qwen2.5-Omni 3B": {
+    "zero-shot": 5.2,
+    "CF": 86.4,
+    "proposed": 83.5
+   },
+   "Qwen2.5-Omni 7B": {
+    "zero-shot": 24.8,
+    "CF": 85.4,
+    "proposed": 83.9
+   },
+   "Qwen3-Omni 30B-A3B": {
+    "zero-shot": 56.2,
+    "CF": 89.3,
+    "proposed": 84.5
+   }
+  },
+  "MMAU_test_mini": {
+   "Qwen2.5-Omni 3B": {
+    "zero-shot": 69.5,
+    "CF": 71.6,
+    "proposed": 71.1
+   },
+   "Qwen2.5-Omni 7B": {
+    "zero-shot": 72.2,
+    "CF": 72.9,
+    "proposed": 73.1
+   },
+   "Qwen3-Omni 30B-A3B": {
+    "zero-shot": 78.5,
+    "CF": 78.4,
+    "proposed": 77.7
+   }
+  }
+ },
+ "figure3a_alarm_scream_miss_rate": {
+  "n": 36,
+  "before_after": {
+   "Qwen2.5-Omni 3B": [
+    100,
+    0
+   ],
+   "Qwen2.5-Omni 7B": [
+    100,
+    4.6
+   ],
+   "Qwen3-Omni 30B-A3B": [
+    25,
+    0
+   ],
+   "Gemma 3n E4B": [
+    97.2,
+    30.6
+   ]
+  }
+ },
+ "figure3b_target_absent_auroc": {
+  "before_after": {
+   "Qwen2.5-Omni 3B": [
+    0.7,
+    0.92
+   ],
+   "Qwen2.5-Omni 7B": [
+    0.8,
+    0.92
+   ],
+   "Qwen3-Omni 30B-A3B": [
+    0.81,
+    0.92
+   ]
+  }
+ },
+ "figure2": {
+  "condition_contribution_mid_layers_7B": {
+   "before": "4.6%",
+   "after": "7.2-8.4%"
+  },
+  "7B_pair_accuracy_by_training_examples": {
+   "zero-shot": 24.8,
+   "128 examples (64 pairs)": 81.5,
+   "4,800 examples": 85.4
+  }
+ },
+ "text": {
+  "sec3.2_pairs_with_higher_z_for_swapped_name": "75.9-91.7 (3B-7B)",
+  "sec3.2_best_threshold_pair_accuracy": "38.3-61.7",
+  "sec3.3_single_recordings_pair_accuracy": {
+   "clips": 199,
+   "pairs": 597,
+   "3B": 1.7,
+   "7B": 21.8,
+   "30B": 43.7
+  },
+  "sec3.3_premise_cancel_change": {
+   "3B": "+3.9 %p",
+   "7B": "+4.9 %p",
+   "30B": "56.2 -> 33.5"
+  },
+  "sec3.4_probe_auroc_best_layer": {
+   "3B": 0.92,
+   "7B": 0.9,
+   "30B": 0.92
+  },
+  "sec3.4_output_z_auroc": {
+   "3B": 0.7,
+   "7B": 0.8,
+   "30B": 0.81
+  },
+  "sec3.4_knockout_7B_mid_layers_swap_auroc": {
+   "existence": [
+    0.95,
+    0.86
+   ],
+   "exclusion": [
+    0.83,
+    0.59
+   ],
+   "other_bands_or_control": "0.78-0.83"
+  },
+  "sec5.2_listen_style_training": {
+   "existence_pair_accuracy": "88.0-89.2",
+   "exclusion_pair_accuracy": "8.4-60.4"
+  },
+  "sec5.2_unpaired_vs_paired_7B_512_examples": [
+   83.8,
+   85.9
+  ],
+  "sec5.2_7B_rephrased_premise_cancel_unseen_names": [
+   82.1,
+   76.1,
+   81
+  ],
+  "sec5.2_gemma_pair_accuracy": [
+   6.7,
+   75.4
+  ],
+  "sec5.3_pair_accuracy_drop_CF_to_proposed": "1.5-4.8 %p (significant only for 30B)",
+  "sec5.4_7B_target_absent_auroc": [
+   0.8,
+   0.92
+  ],
+  "sec5.4_7B_probe_auroc_after_training": "0.92-0.93",
+  "sec5.4_7B_knockout_pair_accuracy_after_training": {
+   "none": 84.8,
+   "mid_layers_condition_tokens": 6.7,
+   "mid_layers_other_tokens": 83.6
+  },
+  "sec5.4_lora_mid_layers_only_vs_all": [
+   83.9,
+   84.3
+  ],
+  "sec5.5_7B_false_positive_rate_single_source_synthetic": [
+   6.0,
+   7.7
+  ],
+  "sec5.6_7B_mixed_track_auroc": [
+   0.78,
+   0.82
+  ],
+  "sec5.6_overlap_vs_separate_detection": "-42.7 %p",
+  "sec5.6_7B_clean_track_error": [
+   3.6,
+   13.2
+  ]
+ }
+}
